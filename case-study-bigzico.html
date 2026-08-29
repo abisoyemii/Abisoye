@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIGZICO Case Study | Abisoye</title>
+    <link rel="icon" type="image/jpeg" href="IMG_7384.JPG">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+<header id="first-header">
+  <div class="container">
+    <p class="top-logo"><span style="color: #8bd417;">Abisoye</span>.ng</p>
+    <div class="desktop-menu">
+        <a class="links" href="index.html"><i class="ri-home-line"></i> Home</a>
+        <a class="links" href="index.html#projects"><i class="ri-briefcase-line"></i> Projects</a>
+        <a class="links" href="articles.html"><i class="ri-book-open-line"></i> Articles</a>
+        <button class="first-button"><i class="ri-mail-line"></i> Contact</button>
+    </div>
+    
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+  </div>
+</header>
+
+<div class="aos" id="mobileMenu">
+    <div class="aos-top">
+        <p class="top-logo"><span class="first-span">Abisoye</span>.ng</p>        
+        <button class="close-menu" id="closeMenu">✕</button>
+    </div>
+
+    <p class="aos-desc">Explore articles, projects, and more about my work.</p>
+
+    <a class="links" href="index.html"><i class="ri-home-line"></i> Home</a>
+    <a class="links" href="index.html#projects"><i class="ri-briefcase-line"></i> Projects</a>
+    <a class="links" href="articles.html"><i class="ri-book-open-line"></i> Articles</a>
+    <button class="first-button"><i class="ri-mail-line"></i> Contact</button>
+</div>
+
+<style>
+  .case-study-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+    background: linear-gradient(135deg, rgba(139, 212, 23, 0.1) 0%, rgba(139, 212, 23, 0.05) 100%);
+  }
+
+  .case-study-hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    color: #333;
+    margin: 20px 0;
+  }
+
+  .case-study-hero .hero-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin: 15px 0 30px 0;
+    max-width: 700px;
+  }
+
+  .case-study-content {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  .case-study-section {
+    margin-bottom: 60px;
+  }
+
+  .case-study-section h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #8bd417;
+    padding-bottom: 10px;
+  }
+
+  .case-study-section p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+
+  .case-study-section ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+
+  .case-study-section li {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    background-color: #8bd417;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .case-study-hero {
+      min-height: 40vh;
+      margin-top: 100px;
+    }
+
+    .case-study-hero h1 {
+      font-size: 32px;
+    }
+
+    .case-study-hero .hero-subtitle {
+      font-size: 16px;
+    }
+
+    .case-study-section h2 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="case-study-hero">
+  <h1>BIGZICO</h1>
+  <p class="hero-subtitle">An e-commerce platform for home appliances with technician services (In Development)</p>
+</div>
+
+<div class="case-study-content">
+  
+  <!-- Overview Section -->
+  <div class="case-study-section">
+    <h2>Overview</h2>
+    <p>
+      BIGZICO is an innovative e-commerce platform designed to connect customers with quality home appliances and professional technician services. The platform bridges the gap between product discovery and expert installation/repair services, creating a seamless ecosystem for home improvement needs.
+    </p>
+  </div>
+
+  <!-- Challenge Section -->
+  <div class="case-study-section">
+    <h2>Challenge</h2>
+    <p>
+      The home appliance market lacked an integrated solution that combined product shopping with reliable technician services. Customers had to search multiple platforms separately, leading to a fragmented experience and trust concerns.
+    </p>
+  </div>
+
+  <!-- Solution Section -->
+  <div class="case-study-section">
+    <h2>Solution</h2>
+    <p>
+      Built a full-stack e-commerce platform with:
+    </p>
+    <ul>
+      <li>Product catalog with detailed specifications and comparisons</li>
+      <li>Integrated technician booking and rating system</li>
+      <li>Secure payment and transaction handling</li>
+      <li>User profile and service history tracking</li>
+      <li>Admin dashboard for inventory and technician management</li>
+    </ul>
+  </div>
+
+  <!-- Current Status Section -->
+  <div class="case-study-section">
+    <h2>Current Status</h2>
+    <span class="status-badge">🚧 In Development</span>
+    <p>
+      This project is actively in development. Currently live with [X features] implemented, with [Y features] planned next.
+    </p>
+  </div>
+
+  <!-- Technologies Section -->
+  <div class="case-study-section">
+    <h2>Technologies Used</h2>
+    <ul>
+      <li>Frontend: React, Next.js, Tailwind CSS</li>
+      <li>Backend: Node.js, Express, MongoDB</li>
+      <li>Payment: Stripe integration</li>
+      <li>Hosting: Vercel, MongoDB Atlas</li>
+    </ul>
+  </div>
+
+  <!-- Key Learnings Section -->
+  <div class="case-study-section">
+    <h2>Key Learnings</h2>
+    <ul>
+      <li>Building trust in marketplace platforms requires transparent ratings and verified users</li>
+      <li>Service scheduling requires robust backend logic for availability and conflict management</li>
+      <li>User experience is critical in multi-sided platforms where multiple user types (customers, technicians, admins) exist</li>
+    </ul>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="case-study-section" style="text-align: center; padding: 40px 0;">
+    <p style="font-size: 18px; margin-bottom: 20px;">Interested in building something similar?</p>
+    <a href="index.html" class="second-button">
+      <i class="ri-arrow-left-line"></i> Back to Projects
+    </a>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-profile">
+      <img src="image/IMG_7384.JPG" alt="Profile" class="footer-avatar" />
+      <p class="footer-text">
+        Launch fully functional custom software or AI agents in under 6 weeks.
+        Nigeria's top-rated developer for fast, scalable, SEO-ready solutions.
+      </p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+  </div>
+
+  <hr class="footer-line" />
+
+  <div class="footer-bottom">
+    <div class="footer-socials">
+      <a href="https://github.com/abisoyemii"><i class="fab fa-github"></i></a>
+      <!-- TODO: add real Twitter URL -->
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <!-- TODO: add real LinkedIn URL -->
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <!-- TODO: add real YouTube URL -->
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <p class="footer-copy">
+      © abisoye.ng. All rights reserved. 2023–2025.
+    </p>
+  </div>
+</footer>
+
+<script src="script.js?v=2"></script>
+
+</body>
+</html>
