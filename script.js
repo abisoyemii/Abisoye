@@ -334,9 +334,27 @@ document.addEventListener("DOMContentLoaded", () => {
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Sending...';
 
-      // Simulate API call
       try {
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        const formData = {
+          name: form.querySelector('#name')?.value.trim() || '',
+          email: form.querySelector('#email')?.value.trim() || '',
+          message: form.querySelector('#message')?.value.trim() || '',
+          _subject: 'New contact message'
+        };
+
+        const response = await fetch('https://usebasin.com/f/b3f7f010cc18', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to send');
+        }
+
         showNotification('Message sent successfully!', 'success');
         form.reset();
       } catch (error) {
@@ -424,6 +442,53 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ===================
+  // FAQ ACCORDION
+  // ===================
+  const initFaqAccordion = () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    if (!faqItems.length) return;
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const icon = item.querySelector('.faq-icon');
+
+      if (!button || !answer) return;
+
+      button.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+
+        faqItems.forEach((faqItem) => {
+          faqItem.classList.remove('active');
+          const faqButton = faqItem.querySelector('.faq-question');
+          const faqAnswer = faqItem.querySelector('.faq-answer');
+          const faqIcon = faqItem.querySelector('.faq-icon');
+
+          faqButton?.setAttribute('aria-expanded', 'false');
+          if (faqAnswer) faqAnswer.style.display = 'none';
+          if (faqIcon) faqIcon.textContent = '+';
+        });
+
+        if (!isOpen) {
+          item.classList.add('active');
+          button.setAttribute('aria-expanded', 'true');
+          answer.style.display = 'block';
+          if (icon) icon.textContent = '−';
+        }
+      });
+
+      if (item.classList.contains('active')) {
+        button.setAttribute('aria-expanded', 'true');
+        if (icon) icon.textContent = '−';
+      } else {
+        answer.style.display = 'none';
+        button.setAttribute('aria-expanded', 'false');
+        if (icon) icon.textContent = '+';
+      }
+    });
+  };
+
+  // ===================
   // VIEW ALL PROJECTS
   // ===================
   const initViewAllProjects = () => {
@@ -473,6 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initFormHandling();
     initLazyLoading();
     initTyped();
+    initFaqAccordion();
     initViewAllProjects();
     initPerformanceMetrics();
     
@@ -498,7 +564,7 @@ const projectData = {
     stageLabel: '',
     urgency: 'standard',
     urgencyLabel: 'Standard',
-    budget: '$5,000 - $10,000',
+    budget: '$600 - $700',
     projectName: '',
     description: '',
     name: '',
@@ -514,16 +580,16 @@ const budgetRanges = {
 };
 
 const timelines = {
-    mobile: '8-10 weeks',
-    website: '4-6 weeks',
-    'ai-agent': '3-5 weeks',
-    custom: '6-12 weeks'
+    mobile: '5-6 weeks',
+    website: '3-4 weeks',
+    'ai-agent': '2-3 weeks',
+    custom: '5-6 weeks'
 };
 
 const stageTimelines = {
-    idea: '8-10 weeks',
-    designs: '6-8 weeks',
-    mvp: '4-6 weeks'
+    idea: '5-6 weeks',
+    designs: '4-5 weeks',
+    mvp: '2-4 weeks'
 };
 
 // Initialize on page load
@@ -650,7 +716,7 @@ function updateFinalSummary() {
     document.getElementById('finalType').textContent = projectData.typeLabel || '-';
     document.getElementById('finalStage').textContent = projectData.stageLabel || '-';
     
-    const baseWeeks = projectData.type === 'mobile' || projectData.type === 'custom' ? 9 : 5;
+    const baseWeeks = projectData.type === 'mobile' || projectData.type === 'custom' ? 6 : 4;
     const multiplier = {asap: 0.7, standard: 1, flexible: 1.2}[projectData.urgency] || 1;
     const totalWeeks = Math.round(baseWeeks * multiplier);
     
@@ -694,10 +760,9 @@ function submitToFormspree() {
     btn.innerHTML = 'Sending... <i class="ri-loader-4-line ri-spin"></i>';
     btn.disabled = true;
     
-    // YOUR FORMSPREE ID - MAKE SURE THIS IS CORRECT
-    const FORMSPREE_ID = 'b3f7f010cc18'; // Your ID from the screenshot
+    const BASIN_FORM_ID = 'b3f7f010cc18';
     
-    fetch(`https://usebasin.com/f/b3f7f010cc18`, {
+    fetch(`https://usebasin.com/f/${BASIN_FORM_ID}`, {
         method: 'POST',
         headers: {
             'Accept': 'application/json',
@@ -730,7 +795,7 @@ function submitToFormspree() {
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('Failed to send. Please email me directly at hello@abisoye.ng');
+        alert('Failed to send. Please email me directly at kaffyabisoye@gmail.com or soytech22@gmail.com');
         btn.innerHTML = 'Send <i class="ri-send-plane-line"></i>';
         btn.disabled = false;
     });
