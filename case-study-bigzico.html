@@ -118,6 +118,37 @@
     margin-bottom: 20px;
   }
 
+  .case-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .case-nav a {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 12px 20px;
+    background-color: #8bd417;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+
+  .case-nav a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(139, 212, 23, 0.3);
+  }
+
   @media (max-width: 768px) {
     .case-study-hero {
       min-height: 40vh;
@@ -135,6 +166,14 @@
     .case-study-section h2 {
       font-size: 22px;
     }
+
+    .case-nav {
+      flex-direction: column;
+    }
+
+    .case-nav a {
+      width: 100%;
+    }
   }
 </style>
 
@@ -145,6 +184,14 @@
 
 <div class="case-study-content">
   
+  <div class="case-nav">
+    <a href="case-study-preploom.html">PREPLOOM</a>
+    <a href="case-study-tens-by-tonia.html">TENS BY TONIA</a>
+    <a href="case-study-exambuddy.html">EXAMBUDDY</a>
+    <a href="case-study-bigzico.html">BIGZICO</a>
+    <a href="case-study-careernova.html">CAREERNOVA</a>
+  </div>
+
   <!-- Overview Section -->
   <div class="case-study-section">
     <h2>Overview</h2>
